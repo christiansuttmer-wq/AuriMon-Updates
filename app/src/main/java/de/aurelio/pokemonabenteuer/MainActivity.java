@@ -102,6 +102,9 @@ public final class MainActivity extends Activity {
         return view;
     }
 
+    // Legacy updater bridge compatibility; intentionally never launches the game.
+    public void requestMandatoryCheck() { }
+
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
