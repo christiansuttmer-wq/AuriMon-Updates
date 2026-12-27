@@ -5,12 +5,12 @@ const activity=fs.readFileSync('app/src/main/java/de/aurelio/pokemonabenteuer/Ma
 const updater=fs.readFileSync('app/src/main/java/de/aurelio/pokemonabenteuer/AuriMonUpdateManager.java','utf8');
 const manifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
 // A final sunset build MUST never start gameplay, regardless of connectivity.
-const version=fs.readFileSync('app/build.gradle.kts','utf8').match(/versionName\\s*=\\s*"([^"]+)"/)?.[1];
+const version=fs.readFileSync('app/build.gradle.kts','utf8').match(/versionName\s*=\s*"([^"]+)"/)?.[1];
 if(version==='2.0.1'){
   assert.match(activity,/AuriMon final shutdown release/);
   assert.match(activity,/Dieses Spiel wurde dauerhaft eingestellt/);
-  assert.match(activity,/Intent\\.ACTION_DELETE/);
-  assert.match(activity,/setContentView\\(scroll\\)/);
+  assert.match(activity,/Intent\.ACTION_DELETE/);
+  assert.match(activity,/setContentView\(scroll\)/);
   assert(!activity.includes('webView.loadUrl('),'Sunset app must not load gameplay');
   assert(!activity.includes('checkMandatoryUpdate()'),'Sunset app must not re-open game gate');
   assert(!activity.includes('new WebView('),'Sunset app must not create game WebView');
